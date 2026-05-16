@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Thien & Anh's Anniversary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    color: white;
+    background: linear-gradient(-45deg, #ff758c, #ff7eb3, #ffb199, #ff0844);
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.cursor-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle,
+        rgba(255,255,255,0.22),
+        transparent 70%);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.8);
+    }
+}
+
+.section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Envelope Intro */
+#intro {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(8px);
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.envelope-wrapper {
+    cursor: pointer;
+    text-align: center;
+    animation: floatEnvelope 3s ease-in-out infinite;
+}
+
+@keyframes floatEnvelope {
+    0%,100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.envelope {
+    width: 260px;
+    height: 170px;
+    background: #fff0f5;
+    position: relative;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.envelope::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-top: 90px solid #ffd6e7;
+    transform-origin: top;
+    transition: transform 1s ease;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.intro-text {
+    margin-top: 2rem;
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* Main Card */
+.container {
+    background: rgba(255,255,255,0.14);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 28px;
+    padding: 4rem;
+    text-align: center;
+    max-width: 900px;
+    width: 100%;
+    box-shadow:
+        0 0 20px rgba(255,255,255,0.18),
+        0 0 80px rgba(255,105,180,0.28);
+    animation: fadeUp 1.5s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 20px rgba(255,255,255,0.4);
+}
+
+.subtitle {
+    font-size: 1.3rem;
+    opacity: 0.95;
+    margin-bottom: 2rem;
+}
+
+.counter {
+    background: rgba(255,255,255,0.2);
+    padding: 1.5rem;
+    border-radius: 20px;
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.8;
+}
+
+.message-box {
+    margin-top: 2.5rem;
+    font-size: 1.3rem;
+    line-height: 1.9;
+    min-height: 120px;
+}
+
+.music-btn {
+    margin-top: 2rem;
+    border: none;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 999px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.music-btn:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.3);
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: rgba(255,255,255,0.8);
+    transform: rotate(45deg);
+    animation: floatUp linear forwards;
+}
+
+.heart::before,
+.heart::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -8px;
+    left: 0;
+}
+
+.heart::after {
+    left: 8px;
+    top: 0;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) rotate(45deg);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-120vh) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+/* Timeline */
+.timeline {
+    width: 100%;
+    max-width: 1000px;
+    position: relative;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: rgba(255,255,255,0.25);
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    width: 50%;
+    padding: 2rem;
+    position: relative;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease;
+}
+
+.timeline-item.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.timeline-item:nth-child(odd) {
+    left: 0;
+    text-align: right;
+}
+
+.timeline-item:nth-child(even) {
+    left: 50%;
+}
+
+.timeline-card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    padding: 1.5rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+.timeline-card h3 {
+    margin-bottom: 0.7rem;
+}
+
+.timeline-card p {
+    opacity: 0.9;
+}
+
+/* Floating Photos */
+.photos-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.photo {
+    width: 220px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 8px solid rgba(255,255,255,0.85);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    animation: floatPhoto 6s ease-in-out infinite;
+    transition: transform 0.4s ease;
+}
+
+.photo:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+@keyframes floatPhoto {
+    0%,100% {
+        transform: translateY(0px) rotate(-2deg);
+    }
+    50% {
+        transform: translateY(-14px) rotate(2deg);
+    }
+}
+
+.final-message {
+    text-align: center;
+    max-width: 900px;
+}
+
+.final-message h2 {
+    font-size: 4rem;
+    font-family: 'Great Vibes', cursive;
+    margin-bottom: 1rem;
+}
+
+.final-message p {
+    font-size: 1.4rem;
+    line-height: 2;
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 3.5rem;
+    }
+
+    .container {
+        padding: 2rem;
+    }
+
+    .timeline::before {
+        left: 20px;
+    }
+
+    .timeline-item,
+    .timeline-item:nth-child(even),
+    .timeline-item:nth-child(odd) {
+        width: 100%;
+        left: 0;
+        text-align: left;
+        padding-left: 4rem;
+    }
+}
+
+.music-playing {
+    animation: gradientMove 8s ease infinite;
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+<div class="cursor-glow"></div>
+
+<!-- INTRO -->
+<div id="intro">
+    <div class="envelope-wrapper" id="open-letter">
+        <div class="envelope" id="envelope"></div>
+        <div class="intro-text">🫵 Click here now ❤️</div>
+    </div>
+</div>
+
+<!-- MAIN SECTION -->
+<section class="section">
+    <div class="container">
+        <h1 class="title">Happy Anniversary</h1>
+
+        <p class="subtitle" id="sub">
+            
+        </p>
+
+        <div class="counter" id="anniversary-counter">
+            Loading...
+        </div>
+
+        <div class="message-box">
+            <span id="typewriter"></span>
+        </div>
+
+        <button class="music-btn" id="music-btn">
+            Pause ♫
+        </button>
+
+		<audio id="music" loop>
+			<source
+				src="https://files.catbox.moe/kpqcuo.mp3"
+				type="audio/mpeg">
+		</audio>
+    </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section">
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <h3>💌 The Beginning</h3>
+                <p>
+                    We met on Bumble 😝.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <h3>🌸 First Date</h3>
+                <p>
+                    The first time I'd gone to a music show, and you were sending complaint email (and got the date wrong 🤣).
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <h3>✨ Our Memories</h3>
+                <p>
+                    Simple and peaceful just the way I like it, I hope you've enjoyed them too 😎.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <h3>❤️ Today</h3>
+                <p>
+                    Let's achieve all our goals together 💪.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PHOTOS -->
+<section class="section">
+    <div>
+        <h2 class="title" style="font-size:4rem; margin-bottom:3rem;">
+            Moments
+        </h2>
+
+        <div class="photos-section">
+            <!-- Replace with your own images -->
+            <img class="photo" src="https://drive.google.com/thumbnail?id=1Qk5fyySpl7oj5fpIpi_L0WYc_iQe4DbW&sz=w1000">
+            <img class="photo" src="https://drive.google.com/thumbnail?id=1_P8cHKmeDITckV2zx7I9N6qcF17iQkZH&sz=w1000">
+            <img class="photo" src="https://drive.google.com/thumbnail?id=16PhH4yfIaYQVSJay0ZWoOdRnYRtJ9tMY&sz=w1000">
+        </div>
+    </div>
+</section>
+
+<!-- FINAL -->
+<section class="section">
+    <div class="final-message">
+        <h2>To Many More Memories Together</h2>
+
+        <p>
+            You've made <span id="final-days"></span> of my life happier,<br>
+            brighter, and more beautiful (dramatic 🤭).
+            <br><br>
+            Thank you for being my girl.
+            <br><br>
+            I love you ❤️
+			<br><br>
+			PS: You can use this card every year and the date will still work 🤫.
+        </p>
+    </div>
+</section>
+
+<script>
+// =========================
+// Anniversary Date
+// =========================
+const anniversaryDate = new Date("2025-05-17T18:00:00");
+
+function updateTimer() {
+    const now = new Date();
+    const difference = now - anniversaryDate;
+
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+	
+	const years = Math.round(days / 365);
+
+    document.getElementById("anniversary-counter").innerHTML = `
+        ${days} Days<br>
+        ${hours} Hours • ${minutes} Minutes • ${seconds} Seconds
+    `;
+	
+	document.getElementById("sub").innerHTML = `Vậy là đã ${years} năm từ lúc mình chính thức quen nhau...`;
+
+    document.getElementById("final-days").innerText = `${days} days`;
+}
+
+setInterval(updateTimer, 1000);
+updateTimer();
+
+// =========================
+// Typewriter Message
+// =========================
+const text = "Anh không nghĩ mình có thể sến như vậy 😖, lần này ngoại lệ vì em, lần sau không thể chiếu theo lẽ này nữa 🫵";
+
+let i = 0;
+
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("typewriter").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 10);
+    }
+}
+
+// =========================
+// Floating Hearts
+// =========================
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "-20px";
+    heart.style.opacity = Math.random();
+    heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+    heart.style.transform = `scale(${Math.random() * 1.5 + 0.5}) rotate(45deg)`;
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 7000);
+}
+
+setInterval(createHeart, 250);
+
+// =========================
+// Click Heart Explosion
+// =========================
+document.addEventListener("click", (e) => {
+    for(let i=0;i<8;i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+
+        heart.style.left = e.clientX + (Math.random() * 80 - 40) + "px";
+        heart.style.top = e.clientY + (Math.random() * 80 - 40) + "px";
+        heart.style.position = "fixed";
+        heart.style.animationDuration = "2s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 2000);
+    }
+});
+
+// =========================
+// Stars
+// =========================
+const starsContainer = document.getElementById("stars");
+
+for(let i=0; i<120; i++) {
+    const star = document.createElement("div");
+    star.classList.add("star");
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.animationDelay = Math.random() * 5 + "s";
+
+    starsContainer.appendChild(star);
+}
+
+// =========================
+// Cursor Glow
+// =========================
+const glow = document.querySelector(".cursor-glow");
+
+window.addEventListener("mousemove", (e) => {
+    glow.style.left = e.clientX + "px";
+    glow.style.top = e.clientY + "px";
+});
+
+// =========================
+// Timeline Reveal
+// =========================
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+}, {
+    threshold: 0.2
+});
+
+const items = document.querySelectorAll('.timeline-item');
+items.forEach(item => observer.observe(item));
+
+// =========================
+// Envelope Intro
+// =========================
+document.getElementById("open-letter").addEventListener("click", () => {
+
+    document.getElementById("envelope").classList.add("open");
+
+    setTimeout(() => {
+        document.getElementById("intro").style.opacity = "0";
+        document.getElementById("intro").style.transition = "1s";
+
+        setTimeout(() => {
+            document.getElementById("intro").style.display = "none";
+            typeWriter();
+        }, 1000);
+
+    }, 1200);
+	
+	music.play();
+});
+
+// =========================
+// Music Button
+// =========================
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("music-btn");
+
+musicBtn.addEventListener("click", async (e) => {
+
+    e.stopPropagation();
+
+    try {
+
+        if (music.paused) {
+            await music.play();
+            musicBtn.innerText = "Pause ♫";
+            console.log("playing");
+
+        } else {
+            music.pause();
+            musicBtn.innerText = "Play ♫";
+            console.log("paused");
+        }
+
+    } catch(err) {
+        console.error(err);
+        alert("Audio failed to play");
+    }
+});
+
+document.body.classList.add("music-playing");
+
+</script>
+
+</body>
+</html>
